@@ -40,6 +40,11 @@ interface Achievement {
 
 const AboutPage: React.FC = () => {
     const [activeTab, setActiveTab] = useState<TabType>('summary');
+    const tabLabels: Record<TabType, string> = {
+        summary: 'Summary',
+        education: 'Media',
+        achievements: 'My Process'
+    };
     const [achievements, setAchievements] = useState<Achievement[]>([
         {
             id: 1,
@@ -106,7 +111,7 @@ const AboutPage: React.FC = () => {
         switch (activeTab) {
             case 'summary':
                 return (
-                    <div className="bg-[#161920] p-6 rounded-lg shadow-lg max-w-5xl mx-auto">
+                    <div className="p-6 rounded-lg shadow-lg max-w-5xl mx-auto border border-gray-700">
                         <div className="flex items-center gap-3 mb-6">
                             <h2 className="text-2xl font-bold text-blue-400">A little about me</h2>
                             <GearIcon className="text-blue-400" />
@@ -139,7 +144,7 @@ For me, every project is a chance to push limits, deliver value, and grow strong
             case 'education':
                 return (
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
-                        <div className="bg-[#161920] p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-700">
+                        <div className="p-6 rounded-lg border border-gray-700 hover:scale-105 hover:shadow-lg transition-all duration-300">
                             <h3 className="text-xl font-bold text-blue-400 mb-3">Stanford University</h3>
                             <p className="text-white text-lg mb-4">Master of Science in Computer Science</p>
                             <ul className="space-y-2 text-gray-300">
@@ -148,7 +153,7 @@ For me, every project is a chance to push limits, deliver value, and grow strong
                                 <li>• Research Methods in AI</li>
                             </ul>
                         </div>
-                        <div className="bg-[#161920] p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-700">
+                        <div className="p-6 rounded-lg border border-gray-700 hover:scale-105 hover:shadow-lg transition-all duration-300">
                             <h3 className="text-xl font-bold text-blue-400 mb-3">University of California, Berkeley</h3>
                             <p className="text-white text-lg mb-4">Bachelor of Science in Engineering</p>
                             <ul className="space-y-2 text-gray-300">
@@ -164,7 +169,7 @@ For me, every project is a chance to push limits, deliver value, and grow strong
                 return (
                     <div className="space-y-6 max-w-5xl mx-auto">
                         {achievements.map((achievement) => (
-                            <div key={achievement.id} className="bg-[#161920] p-6 rounded-lg shadow-lg border border-gray-700">
+                            <div key={achievement.id} className="p-6 rounded-lg shadow-lg border border-gray-700">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <StarIcon className="text-yellow-400" />
@@ -209,7 +214,7 @@ For me, every project is a chance to push limits, deliver value, and grow strong
         <PageShell title="About Me" className="text-center">
             {/* Tabs Section */}
             <div className="flex justify-center mb-8">
-                <div className="flex bg-gray-800 rounded-full p-1">
+                <div className="flex rounded-full p-1 border border-gray-700">
                     {(['summary', 'education', 'achievements'] as TabType[]).map((tab) => (
                         <button
                             key={tab}
@@ -220,7 +225,7 @@ For me, every project is a chance to push limits, deliver value, and grow strong
                                     : 'text-white hover:bg-gray-700'
                             }`}
                         >
-                            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                            {tabLabels[tab]}
                         </button>
                     ))}
                 </div>
@@ -233,21 +238,31 @@ For me, every project is a chance to push limits, deliver value, and grow strong
 
             {/* Professional Affiliations Section */}
             <section className="text-center">
-                <h2 className="text-3xl font-bold text-white mb-8">Professional Affiliations</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                    {[
-                        "Member, American Society of Microbiology",
-                        "Fellow, Institute of Electrical and Electronics Engineers",
-                        "Member, Association for Computing Machinery",
-                        "Advisory Board, Technology Innovation Council"
-                    ].map((affiliation, index) => (
-                        <div 
-                            key={index}
-                            className="bg-gray-800/50 p-6 rounded-lg border border-gray-700 hover:scale-105 hover:shadow-lg transition-all duration-300"
-                        >
-                            <p className="text-white text-lg">{affiliation}</p>
-                        </div>
-                    ))}
+                <h2 className="text-3xl font-bold text-white mb-8">Professional Affiliations</h2>        
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <div className="p-6 rounded-lg border border-gray-700 hover:scale-105 hover:shadow-lg transition-all duration-300">
+                        <h3 className="text-xl font-bold text-blue-400 mb-3">🌟 Current Memberships & Fellowships</h3>
+                        
+                        <ul className="space-y-2 text-gray-300">
+                            <li>• ChangemakerXchange — Global network of social innovators driving impact through collaboration.
+                            </li>
+                            <li>• Watson Scholar / Incubator — Selected for an international program supporting entrepreneurs tackling the world’s toughest challenges.</li>
+                            <li>• Greenpreneurs Program — Part of a community of innovators building sustainable business solutions.
+                            </li>
+                            <li>Student Energy — Engaged in global youth-led initiatives for clean energy and sustainability.</li>
+                            <li>PMI Montreal (Project Management Institute) — Member of the world’s leading project management association, local Montreal chapter.
+                            </li>
+                        </ul>
+                    </div>
+                    <div className="p-6 rounded-lg border border-gray-700 hover:scale-105 hover:shadow-lg transition-all duration-300">
+                        <h3 className="text-xl font-bold text-blue-400 mb-3">University of California, Berkeley</h3>
+                        <p className="text-white text-lg mb-4">Bachelor of Science in Engineering</p>
+                        <ul className="space-y-2 text-gray-300">
+                            <li>• Software Engineering Principles</li>
+                            <li>• Data Structures & Algorithms</li>
+                            <li>• Computer Architecture</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
         </PageShell>
