@@ -83,44 +83,31 @@ const AboutPage: React.FC = () => {
                 return (
                     <div className="bg-[#161920] p-6 rounded-lg shadow-lg max-w-5xl mx-auto">
                         <div className="flex items-center gap-3 mb-6">
-                            <h2 className="text-2xl font-bold text-blue-400">Building with Purpose</h2>
+                            <h2 className="text-2xl font-bold text-blue-400">A little about me</h2>
                             <GearIcon className="text-blue-400" />
                         </div>
                         <div className="space-y-4 text-gray-300 leading-relaxed">
                             <p>
-                                With over a decade of experience in <span className="text-yellow-400 font-semibold">technical leadership</span> and 
-                                <span className="text-yellow-400 font-semibold"> project management</span>, I've dedicated my career to transforming 
-                                complex challenges into elegant solutions. My journey began at <span className="text-green-400 font-semibold">Stanford University</span> 
-                                where I developed a deep passion for <span className="text-magenta-400 font-semibold">artificial intelligence</span> and 
-                                <span className="text-magenta-400 font-semibold"> machine learning</span>.
-                            </p>
-                            <p>
-                                Throughout my career, I've led cross-functional teams at <span className="text-green-400 font-semibold">Fortune 500 companies</span>, 
-                                specializing in <span className="text-magenta-400 font-semibold">data science</span> and 
-                                <span className="text-magenta-400 font-semibold"> cloud architecture</span>. My approach combines technical expertise with 
-                                strategic thinking, ensuring that every project delivers measurable business value while advancing technological innovation.
-                            </p>
-                            <p>
-                                I believe in the power of <span className="text-yellow-400 font-semibold">collaborative problem-solving</span> and 
-                                <span className="text-yellow-400 font-semibold"> continuous learning</span>. Whether mentoring junior developers, 
-                                architecting scalable systems, or driving digital transformation initiatives, I'm committed to building solutions 
-                                that make a lasting impact.
-                            </p>
+                            I’ve always had the kind of brain that refuses to sit still, part entrepreneur, part tech nerd, part “let’s see if I can automate my life so I never have to copy paste again.”</p>
+
+<p>My journey started with an entrepreneurial itch: the kind that won’t let you settle for “that’s just how it’s done.” It pushed me to take risks, learn fast, and create solutions that actually matter.</p>
+
+<p>That drive to build and solve problems eventually took me into the <span className="text-yellow-400 font-semibold"> banking world</span>, where I’ve spent the last few years helping incapable clients and families who’ve lost loved ones in the <span className="text-yellow-400 font-semibold"> Estate department.</span> I’m grateful to have made a real contribution even if, as I like to say, it was with my “small fingers.”</p>
+
+<p>But before all that, I had a love affair with <span className="text-green-400 font-semibold"> computer science </span> It taught me logic, algorithms, and that semicolons can ruin your whole night. That background made me dangerous in the best way: I’ve used it to tackle problems in my current role, from building <span className="text-green-400 font-semibold"> Power Automate flows</span> that assign emails faster than you can say “inbox zero,” to taming <span className="text-green-400 font-semibold"> IBM mainframes with VBA</span> so employees spend less time copying data and more time breathing.</p>
+                            
+<p>Recently, my curiosity has expanded into <span className="text-green-400 font-semibold">data analytics</span>. 
+                            I see data not just as numbers, but as stories waiting to be told; stories that guide smarter decisions. To me, numbers are like gossip: they always reveal what’s really happening behind the scenes. Whether it’s tracking employee productivity, spotting workflow trends, or building dashboards that actually make sense, I love turning raw data into “aha!” moments.</p>
+
+<p>To make sure my big ideas didn’t just stay “cool side projects,” I earned my <span className="text-yellow-400 font-semibold"> Project Management Professional (PMP) certification</span>. Now I can officially say I manage projects like a pro, not just scribble to-do lists on sticky notes (though I’ll always love a good sticky note).</p>
+ 
+<p>So here I am: standing at the intersection of<span className="text-green-400 font-semibold"> finance, tech, and data</span>, armed with curiosity, a sense of humor, and just enough automation skills to make coworkers ask, “Wait… how did you do that?”
+For me, every project is a chance to push limits, deliver value, and grow stronger as both a professional and an entrepreneur.</p>
+
+                            
+                            
                         </div>
-                        <div className="flex flex-wrap gap-3 mt-8">
-                            {['AI/ML', 'Cloud Architect', 'Data Science', 'Project Management', 'Team Leadership', 'Innovation'].map((tag, index) => (
-                                <span 
-                                    key={index}
-                                    className={`px-4 py-2 rounded-full text-sm font-medium ${
-                                        index % 3 === 0 ? 'bg-blue-600/20 text-blue-300' :
-                                        index % 3 === 1 ? 'bg-green-600/20 text-green-300' :
-                                        'bg-purple-600/20 text-purple-300'
-                                    }`}
-                                >
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
+                       
                     </div>
                 );
 
