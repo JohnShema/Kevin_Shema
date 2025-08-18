@@ -43,28 +43,53 @@ const AboutPage: React.FC = () => {
     const [achievements, setAchievements] = useState<Achievement[]>([
         {
             id: 1,
-            title: "Innovation Award Winner",
-            description: "Recognized for breakthrough contributions in machine learning applications.",
-            details: "This prestigious award celebrates individuals who have demonstrated exceptional creativity and technical excellence in developing innovative solutions that address real-world challenges. The recognition highlights the importance of pushing boundaries in technology while maintaining practical applicability.",
+            title: "1. Discovery & Information Gathering",
+            description: "",
+            details: "Every project starts with clarity. I gather requirements, understand user needs, and define the problem. Instead of trying to ‘do it all at once,’ I break things down into a backlog of clear, manageable tasks. Each item has a purpose, a priority, and a value.",
             tags: ["Innovation", "Excellence", "Leadership"],
             isExpanded: false
         },
         {
             id: 2,
-            title: "Published Research Paper",
-            description: "Co-authored a paper on advanced neural network architectures.",
-            details: "Our research team successfully developed and validated novel neural network architectures that significantly improve performance on complex pattern recognition tasks. The paper was published in a top-tier conference and has been cited by researchers worldwide.",
+            title: "2. Sprint Planning & Strategy",
+            description: "",
+            details: "With the vision set, I organize tasks into sprints, focused periods where progress is made step by step. I map out deliverables, define goals for the sprint, and ensure there’s a shared understanding of what success looks like. Planning is never rigid; it’s a roadmap that adapts as new insights appear.",
             tags: ["Research", "Publication", "Collaboration"],
             isExpanded: false
         },
         {
             id: 3,
-            title: "Conference Speaker",
-            description: "Presented at international tech conferences on AI and ML topics.",
-            details: "Had the privilege of sharing insights and experiences at several prestigious technology conferences, including talks on practical applications of machine learning in production environments and the future of AI-driven automation.",
+            title: "3. Build & Iterate",
+            description: "",
+            details: "Here’s where ideas turn into reality. I deliver in increments, not in a ‘big reveal’ at the end. This ensures early feedback, fast learning, and continuous refinement. Whether it’s building automation, analyzing data, or managing a project, I focus on creating value quickly and building upon it.",
+            tags: ["Speaking", "Knowledge Sharing", "Networking"],
+            isExpanded: false
+        },
+        {
+            id: 4,
+            title: "4. Feedback & Adaptation",
+            description: "",
+            details: "Agile is all about listening. After each iteration, I collect feedback from stakeholders, test results, and measure outcomes. What worked? What didn’t? Then I adapt. This feedback loop ensures that solutions evolve with the problem and stay aligned with real needs.",
+            tags: ["Speaking", "Knowledge Sharing", "Networking"],
+            isExpanded: false
+        },
+        {
+            id: 5,
+            title: "5. Review & Retrospective",
+            description: "",
+            details: "Every sprint ends with reflection. I review the outcomes, celebrate wins, and identify areas for improvement. This isn’t just about the product,  it’s about the process and the team. By continuously learning, I make each cycle smoother, faster, and more impactful.",
+            tags: ["Speaking", "Knowledge Sharing", "Networking"],
+            isExpanded: false
+        },
+        {
+            id: 6,
+            title: "6. Delivery & Continuous Growth",
+            description: "",
+            details: "Delivery isn’t the finish line, it’s the launch pad. Once a solution is live, I monitor results, track performance, and look for ways to improve. Growth is ongoing, and every delivery sets the stage for the next iteration.",
             tags: ["Speaking", "Knowledge Sharing", "Networking"],
             isExpanded: false
         }
+        
     ]);
 
     const toggleAchievement = (id: number) => {
