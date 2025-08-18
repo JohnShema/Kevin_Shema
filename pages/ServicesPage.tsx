@@ -211,6 +211,7 @@ For me, every project is a chance to push limits, deliver value, and grow strong
     };
 
     return (
+        <div className="bg-black min-h-screen">
         <PageShell title="About Me" className="text-center">
             {/* Tabs Section */}
             <div className="flex justify-center mb-8">
@@ -266,6 +267,7 @@ For me, every project is a chance to push limits, deliver value, and grow strong
                 </div>
             </section>
         </PageShell>
+        </div>
     );
 };
 
