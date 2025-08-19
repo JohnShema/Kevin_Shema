@@ -13,6 +13,17 @@ const HomePage: React.FC = () => {
     return (
         <div className="relative min-h-screen flex items-center justify-center text-center p-4">
             <div className="relative z-10 animate-fade-in-up flex flex-col items-center">
+                {/* Profile Image Section */}
+                <div className="mb-12 w-full flex justify-center">
+                    <div className="w-full max-w-sm md:max-w-md lg:max-w-lg mx-auto px-4" style={{ aspectRatio: '1 / 1' }}>
+                        <img
+                            src="/img/kevin.jpeg"
+                            alt="Kevin – Portfolio Profile"
+                            loading="lazy"
+                            className="w-full h-full object-cover rounded-full shadow-lg transition-transform duration-300 ease-out hover:scale-[1.02] filter brightness-75 contrast-110"
+                        />
+                    </div>
+                </div>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-100 leading-tight">
                     Hey—I'm Shema Kevin.
                     <br />
