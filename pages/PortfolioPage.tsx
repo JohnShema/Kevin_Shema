@@ -36,7 +36,7 @@ const PortfolioPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {filteredProjects.map(project => (
-                    <div key={project.id} className="bg-gray-800 rounded-lg overflow-hidden shadow-lg group transform hover:-translate-y-2 transition-transform duration-300">
+                    <div key={project.id} className="rounded-lg overflow-hidden shadow-lg group transform hover:-translate-y-2 transition-transform duration-300 border border-gray-700">
                         <div className="relative">
                             <img src={project.imageUrl} alt={project.name} className="w-full h-56 object-cover" />
                             <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>

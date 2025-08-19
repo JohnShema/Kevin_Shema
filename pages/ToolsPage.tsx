@@ -178,7 +178,7 @@ const SkillsCarousel: React.FC = () => {
     };
 
     return (
-        <div className="bg-gray-800/30 rounded-xl p-4 sm:p-6 border border-white/15 overflow-hidden">
+        <div className="rounded-xl p-4 sm:p-6 border border-white/15 overflow-hidden">
             <div className="text-center mb-4">
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Technical Skills & Expertise</h2>
                 <p className="text-gray-300 text-xs sm:text-sm">Comprehensive toolkit for modern development and business solutions</p>
@@ -203,7 +203,7 @@ const SkillsCarousel: React.FC = () => {
                                     {slide.skills.map((skill, skillIndex) => (
                                         <div 
                                             key={skillIndex} 
-                                            className="flex flex-col items-center p-2 rounded-lg bg-gray-700/50 hover:bg-gray-600/60 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-accent/20 group"
+                                            className="flex flex-col items-center p-2 rounded-lg border border-gray-600 transition-all duration-300 hover:bg-gray-600/60 hover:scale-105 hover:shadow-lg hover:shadow-accent/20 group"
                                         >
                                             <div className="text-xl sm:text-2xl mb-1 group-hover:scale-110 transition-transform duration-300">
                                                 {skill.icon}
@@ -326,7 +326,7 @@ const RadarChartCarousel: React.FC = () => {
     };
 
     return (
-        <div className="bg-gray-800/30 rounded-xl p-4 sm:p-6 border border-white/15 overflow-hidden">
+        <div className="rounded-xl p-4 sm:p-6 border border-white/15 overflow-hidden">
             <div className="text-center mb-4">
                 <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Skill Proficiency Analysis</h2>
                 <p className="text-gray-300 text-xs sm:text-sm">Detailed breakdown of expertise across different domains</p>
@@ -523,7 +523,7 @@ const CertificationCard: React.FC<{ cert: Certification; position: 'left2' | 'le
             aria-label={`${cert.title} ${cert.subtitle}`}
             tabIndex={isActive ? 0 : -1}
         >
-            <div className="bg-gray-800 border border-gray-700 rounded-xl shadow-xl hover:shadow-accent/20 transition-transform duration-300 hover:scale-[1.02] w-[280px] sm:w-[320px] h-[400px] flex flex-col">
+            <div className="bg-black border border-gray-700 rounded-xl shadow-xl hover:shadow-accent/20 transition-transform duration-300 hover:scale-[1.02] w-[280px] sm:w-[320px] h-[400px] flex flex-col">
                 <div className="p-5 flex-1 flex flex-col">
                     {/* Icon and Header */}
                     <div className="flex items-start gap-4 mb-4">
