@@ -168,6 +168,11 @@ For me, every project is a chance to push limits, deliver value, and grow strong
             case 'achievements':
                 return (
                     <div className="space-y-6 max-w-5xl mx-auto">
+                        <div className="text-center">
+                            <p className="text-white text-lg leading-relaxed max-w-3xl mx-auto px-4">
+                                No matter if I’m analyzing data, automating a workflow, managing a project, or building something new, I approach every challenge with the mindset that progress is best made in iterations, small steps that add up to big impact. My process is rooted in Agile methodology, which means adaptability, collaboration, and continuous improvement are always at the center.
+                            </p>
+                        </div>
                         {achievements.map((achievement) => (
                             <div key={achievement.id} className="p-6 rounded-lg shadow-lg border border-gray-700">
                                 <div className="flex items-center justify-between">
@@ -237,6 +242,14 @@ For me, every project is a chance to push limits, deliver value, and grow strong
                 {renderTabContent()}
             </div>
 
+            {activeTab === 'achievements' && (
+                <div className="max-w-5xl mx-auto mb-12">
+                    <p className="text-white text-lg text-center leading-relaxed max-w-3xl mx-auto px-4">
+                        In short: My process is simple: start small, deliver fast, learn often, and grow continuously. Agile isn’t just a methodology I know; it’s how I work, think, and solve problems.
+                    </p>
+                </div>
+            )}
+
             {/* Professional Affiliations Section */}
             <section className="text-center">
                 <h2 className="text-3xl font-bold text-white mb-8">Professional Affiliations</h2>        
@@ -250,18 +263,26 @@ For me, every project is a chance to push limits, deliver value, and grow strong
                             <li>• Watson Scholar / Incubator — Selected for an international program supporting entrepreneurs tackling the world’s toughest challenges.</li>
                             <li>• Greenpreneurs Program — Part of a community of innovators building sustainable business solutions.
                             </li>
-                            <li>Student Energy — Engaged in global youth-led initiatives for clean energy and sustainability.</li>
-                            <li>PMI Montreal (Project Management Institute) — Member of the world’s leading project management association, local Montreal chapter.
+                            <li>• Student Energy — Engaged in global youth-led initiatives for clean energy and sustainability.</li>
+                            <li>• PMI Montreal (Project Management Institute) — Member of the world’s leading project management association, local Montreal chapter.
                             </li>
                         </ul>
                     </div>
                     <div className="p-6 rounded-lg border border-gray-700 hover:scale-105 hover:shadow-lg transition-all duration-300">
-                        <h3 className="text-xl font-bold text-blue-400 mb-3">University of California, Berkeley</h3>
-                        <p className="text-white text-lg mb-4">Bachelor of Science in Engineering</p>
+                        <h3 className="text-xl font-bold text-blue-400 mb-3">🌍 Networks & Communities I’ve Worked With</h3>
+                        <p className="text-white text-lg mb-4"></p>
                         <ul className="space-y-2 text-gray-300">
-                            <li>• Software Engineering Principles</li>
-                            <li>• Data Structures & Algorithms</li>
-                            <li>• Computer Architecture</li>
+                            <li>• YouthConnekt Africa — Connected youth to opportunities for entrepreneurship and leadership development.</li>
+                            <li>• Rotaract (Rotary International) — Contributed to service projects and leadership initiatives.</li>
+                            <li>• Business of Conservation Conference & Climate Week NY — Speaker at global platforms for conservation and climate solutions.</li>
+                        </ul>
+                    </div>
+                    <div className="p-6 rounded-lg border border-gray-700 hover:scale-105 hover:shadow-lg transition-all duration-300">
+                        <h3 className="text-xl font-bold text-blue-400 mb-3">🚀 Future Affiliations & Aspirations</h3>
+                        <p className="text-white text-lg mb-4"></p>
+                        <ul className="space-y-2 text-gray-300">
+                            <li>• </li>
+                           
                         </ul>
                     </div>
                 </div>

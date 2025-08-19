@@ -12,12 +12,6 @@ const HomePage: React.FC = () => {
 
     return (
         <div className="relative min-h-screen flex items-center justify-center text-center p-4">
-            <div
-                className="absolute inset-0 bg-cover bg-center filter grayscale brightness-50"
-                style={{ backgroundImage: "url('https://picsum.photos/seed/hero/1920/1080')" }}
-            ></div>
-            <div className="absolute inset-0 bg-black/60"></div>
-            
             <div className="relative z-10 animate-fade-in-up flex flex-col items-center">
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-100 leading-tight">
                     Hey—I'm Shema Kevin.

@@ -70,7 +70,7 @@ const ContactPage: React.FC = () => {
 
             {/* Main Contact Container - 60-70% viewport on desktop */}
             <div className="w-[92%] md:w-[70%] lg:w-[60%] mx-auto px-4">
-                <div className="bg-[#161920] p-6 md:p-8 rounded-lg shadow-xl border border-gray-700">
+                <div className="p-6 md:p-8 rounded-lg shadow-xl border border-gray-700">
                     {/* Contact Cards Grid - Two columns on desktop */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
                         {contactInfo.map((contact, index) => (
@@ -79,7 +79,7 @@ const ContactPage: React.FC = () => {
                                 href={contact.link}
                                 target={contact.title === "Email" || contact.title === "Phone" ? "_self" : "_blank"}
                                 rel={contact.title === "Email" || contact.title === "Phone" ? "" : "noopener noreferrer"}
-                                className="group bg-gray-800/50 p-4 rounded-lg shadow-md border border-gray-600 hover:bg-gray-700/40 hover:shadow-lg hover:border-gray-500 transition-colors duration-300 cursor-pointer overflow-hidden"
+                                className="group p-4 rounded-lg shadow-md border border-gray-600 hover:bg-gray-700/40 hover:shadow-lg hover:border-gray-500 transition-colors duration-300 cursor-pointer overflow-hidden"
                             >
                                 <div className="flex items-start gap-3">
                                     <div className={`${contact.color} flex-shrink-0`}>{contact.icon}</div>
