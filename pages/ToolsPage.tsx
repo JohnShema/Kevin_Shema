@@ -240,20 +240,27 @@ const SkillsCarousel: React.FC = () => {
 
 // Compact Radar Chart Component
 const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = ({ data }) => {
+    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
     const maxValue = Math.max(...data.values);
     const centerX = 100;
     const centerY = 100;
     const radius = 70;
-    
+
     const points = data.labels.map((_, index) => {
         const angle = (index * 2 * Math.PI) / data.labels.length - Math.PI / 2;
-        const value = data.values[index] / maxValue;
-        const x = centerX + radius * value * Math.cos(angle);
-        const y = centerY + radius * value * Math.sin(angle);
-        return { x, y, label: data.labels[index], value: data.values[index] };
+        const normalized = data.values[index] / maxValue;
+        const x = centerX + radius * normalized * Math.cos(angle);
+        const y = centerY + radius * normalized * Math.sin(angle);
+        return { x, y, angle, label: data.labels[index], value: data.values[index] };
     });
 
     const polygonPoints = points.map(p => `${p.x},${p.y}`).join(' ');
+
+    // Tooltip positioning relative to the SVG viewBox (0..200)
+    const tooltipPoint = hoveredIndex !== null ? points[hoveredIndex] : null;
+    const tooltipLeftPct = tooltipPoint ? (tooltipPoint.x / 200) * 100 : 0;
+    const tooltipTopPct = tooltipPoint ? (tooltipPoint.y / 200) * 100 : 0;
 
     return (
         <div className="relative w-48 h-48 mx-auto">
@@ -270,7 +277,7 @@ const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = (
                         strokeWidth="1"
                     />
                 ))}
-                
+
                 {/* Radar lines */}
                 {data.labels.map((_, index) => {
                     const angle = (index * 2 * Math.PI) / data.labels.length - Math.PI / 2;
@@ -288,7 +295,7 @@ const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = (
                         />
                     );
                 })}
-                
+
                 {/* Data polygon */}
                 <polygon
                     points={polygonPoints}
@@ -296,19 +303,61 @@ const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = (
                     stroke="rgb(59, 130, 246)"
                     strokeWidth="2"
                 />
-                
-                {/* Data points */}
-                {points.map((point, index) => (
-                    <circle
-                        key={index}
-                        cx={point.x}
-                        cy={point.y}
-                        r="3"
-                        fill="rgb(59, 130, 246)"
-                        className="hover:r-4 transition-all duration-200"
-                    />
-                ))}
+
+                {/* Data points and static labels */}
+                {points.map((point, index) => {
+                    const labelOffset = 10; // push labels slightly away from the point for clarity
+                    const labelX = point.x + labelOffset * Math.cos(point.angle);
+                    const labelY = point.y + labelOffset * Math.sin(point.angle);
+                    const cosA = Math.cos(point.angle);
+                    const sinA = Math.sin(point.angle);
+                    const anchor = cosA > 0.3 ? 'start' : cosA < -0.3 ? 'end' : 'middle';
+                    const baseline = Math.abs(sinA) > 0.3 ? 'central' : 'middle';
+                    return (
+                        <g key={index}>
+                            <circle
+                                cx={point.x}
+                                cy={point.y}
+                                r="3"
+                                fill="rgb(59, 130, 246)"
+                                className="hover:r-4 transition-all duration-200 cursor-pointer"
+                                onMouseEnter={() => setHoveredIndex(index)}
+                                onMouseLeave={() => setHoveredIndex(null)}
+                                onFocus={() => setHoveredIndex(index)}
+                                onBlur={() => setHoveredIndex(null)}
+                                tabIndex={0}
+                                aria-label={`${point.label} score ${point.value}`}
+                            />
+                            {/* Static label for each point */}
+                            <text
+                                x={labelX}
+                                y={labelY}
+                                textAnchor={anchor as any}
+                                dominantBaseline={baseline as any}
+                                className="text-[10px] font-medium select-none"
+                                style={{ fill: 'rgb(229, 231, 235)', pointerEvents: 'none', paintOrder: 'stroke', stroke: 'rgba(0,0,0,0.4)', strokeWidth: 2 }}
+                            >
+                                {point.label}
+                            </text>
+                        </g>
+                    );
+                })}
             </svg>
+
+            {/* Hover tooltip */}
+            <div
+                className={`pointer-events-none absolute z-20 transform -translate-x-1/2 -translate-y-3 transition-opacity duration-200 ease-out ${hoveredIndex !== null ? 'opacity-100' : 'opacity-0'}`}
+                style={{ left: `${tooltipLeftPct}%`, top: `${tooltipTopPct}%` }}
+                role="tooltip"
+                aria-hidden={hoveredIndex === null}
+            >
+                {tooltipPoint && (
+                    <div className="rounded-md bg-gray-900/90 border border-white/10 shadow-lg px-2 py-1">
+                        <div className="text-xs text-white font-semibold leading-tight">{tooltipPoint.label}</div>
+                        <div className="text-[11px] text-gray-300 leading-tight">Score: {tooltipPoint.value}</div>
+                    </div>
+                )}
+            </div>
         </div>
     );
 };
