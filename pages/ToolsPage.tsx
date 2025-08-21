@@ -242,10 +242,10 @@ const SkillsCarousel: React.FC = () => {
 const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = ({ data }) => {
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-    const maxValue = Math.max(...data.values);
+    const maxValue = 100; // Use a fixed max value for consistency
     const centerX = 100;
     const centerY = 100;
-    const radius = 70;
+    const radius = 65; // Slightly smaller radius to give labels more space
 
     const points = data.labels.map((_, index) => {
         const angle = (index * 2 * Math.PI) / data.labels.length - Math.PI / 2;
@@ -257,16 +257,15 @@ const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = (
 
     const polygonPoints = points.map(p => `${p.x},${p.y}`).join(' ');
 
-    // Tooltip positioning relative to the SVG viewBox (0..200)
     const tooltipPoint = hoveredIndex !== null ? points[hoveredIndex] : null;
     const tooltipLeftPct = tooltipPoint ? (tooltipPoint.x / 200) * 100 : 0;
     const tooltipTopPct = tooltipPoint ? (tooltipPoint.y / 200) * 100 : 0;
 
     return (
-        <div className="relative w-48 h-48 mx-auto">
-            <svg width="200" height="200" className="w-full h-full">
+        <div className="relative w-56 h-56 mx-auto"> {/* Increased size for more space */}
+            <svg viewBox="0 0 200 200" className="w-full h-full" style={{ overflow: 'visible' }}> {/* Allow overflow */}
                 {/* Background circles */}
-                {[0.2, 0.4, 0.6, 0.8, 1].map((scale, index) => (
+                {[0.25, 0.5, 0.75, 1].map((scale, index) => (
                     <circle
                         key={index}
                         cx={centerX}
@@ -278,18 +277,18 @@ const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = (
                     />
                 ))}
 
-                {/* Radar lines */}
+                {/* Radar lines from center to edge */}
                 {data.labels.map((_, index) => {
                     const angle = (index * 2 * Math.PI) / data.labels.length - Math.PI / 2;
-                    const x = centerX + radius * Math.cos(angle);
-                    const y = centerY + radius * Math.sin(angle);
+                    const x2 = centerX + radius * Math.cos(angle);
+                    const y2 = centerY + radius * Math.sin(angle);
                     return (
                         <line
                             key={index}
                             x1={centerX}
                             y1={centerY}
-                            x2={x}
-                            y2={y}
+                            x2={x2}
+                            y2={y2}
                             stroke="rgba(255, 255, 255, 0.1)"
                             strokeWidth="1"
                         />
@@ -306,21 +305,21 @@ const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = (
 
                 {/* Data points and static labels */}
                 {points.map((point, index) => {
-                    const labelOffset = 10; // push labels slightly away from the point for clarity
-                    const labelX = point.x + labelOffset * Math.cos(point.angle);
-                    const labelY = point.y + labelOffset * Math.sin(point.angle);
-                    const cosA = Math.cos(point.angle);
-                    const sinA = Math.sin(point.angle);
-                    const anchor = cosA > 0.3 ? 'start' : cosA < -0.3 ? 'end' : 'middle';
-                    const baseline = Math.abs(sinA) > 0.3 ? 'central' : 'middle';
+                    const angle = (index * 2 * Math.PI) / data.labels.length - Math.PI / 2;
+                    const labelRadius = radius + 22; // Move labels further out
+                    const labelX = centerX + labelRadius * Math.cos(angle);
+                    const labelY = centerY + labelRadius * Math.sin(angle);
+                    const cosA = Math.cos(angle);
+                    const textAnchor = cosA > 0.1 ? 'start' : cosA < -0.1 ? 'end' : 'middle';
+
                     return (
                         <g key={index}>
                             <circle
                                 cx={point.x}
                                 cy={point.y}
-                                r="3"
+                                r="3.5"
                                 fill="rgb(59, 130, 246)"
-                                className="hover:r-4 transition-all duration-200 cursor-pointer"
+                                className="transition-all duration-200 cursor-pointer hover:r-5"
                                 onMouseEnter={() => setHoveredIndex(index)}
                                 onMouseLeave={() => setHoveredIndex(null)}
                                 onFocus={() => setHoveredIndex(index)}
@@ -328,14 +327,13 @@ const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = (
                                 tabIndex={0}
                                 aria-label={`${point.label} score ${point.value}`}
                             />
-                            {/* Static label for each point */}
                             <text
                                 x={labelX}
                                 y={labelY}
-                                textAnchor={anchor as any}
-                                dominantBaseline={baseline as any}
-                                className="text-[10px] font-medium select-none"
-                                style={{ fill: 'rgb(229, 231, 235)', pointerEvents: 'none', paintOrder: 'stroke', stroke: 'rgba(0,0,0,0.4)', strokeWidth: 2 }}
+                                textAnchor={textAnchor}
+                                dominantBaseline="middle"
+                                className="text-[11px] font-medium select-none"
+                                style={{ fill: 'rgb(229, 231, 235)', pointerEvents: 'none', paintOrder: 'stroke', stroke: 'rgba(0,0,0,0.5)', strokeWidth: 3, strokeLinejoin: 'round' }}
                             >
                                 {point.label}
                             </text>
@@ -346,15 +344,15 @@ const RadarChart: React.FC<{ data: { labels: string[]; values: number[] } }> = (
 
             {/* Hover tooltip */}
             <div
-                className={`pointer-events-none absolute z-20 transform -translate-x-1/2 -translate-y-3 transition-opacity duration-200 ease-out ${hoveredIndex !== null ? 'opacity-100' : 'opacity-0'}`}
+                className={`pointer-events-none absolute z-20 transition-opacity duration-200 ease-out ${hoveredIndex !== null ? 'opacity-100' : 'opacity-0'}`}
                 style={{ left: `${tooltipLeftPct}%`, top: `${tooltipTopPct}%` }}
                 role="tooltip"
                 aria-hidden={hoveredIndex === null}
             >
                 {tooltipPoint && (
-                    <div className="rounded-md bg-gray-900/90 border border-white/10 shadow-lg px-2 py-1">
-                        <div className="text-xs text-white font-semibold leading-tight">{tooltipPoint.label}</div>
-                        <div className="text-[11px] text-gray-300 leading-tight">Score: {tooltipPoint.value}</div>
+                    <div className="rounded-lg bg-gray-900/90 border border-white/15 shadow-xl px-3 py-1.5 transform -translate-x-1/2 -translate-y-full -mt-2">
+                        <div className="text-sm text-white font-bold leading-tight">{tooltipPoint.label}</div>
+                        <div className="text-xs text-gray-300 leading-tight">Score: {tooltipPoint.value}</div>
                     </div>
                 )}
             </div>
